@@ -1,23 +1,25 @@
 import os
-import pandas as pd 
+import pandas as pd
 
 # -------------------------------
 # STEP 1: Load participant IDs from Excel
 # -------------------------------
-df = pd.read_excel("MIDUS_IDS_C3_R1.xlsx", skiprows=1)   # <-- EXCEL
-MIDUS_3_IDs = df["M2ID"].dropna().astype(str).tolist()   # <-- EXCEL
+# Use full path to your Excel file on the lab computer
+excel_path = "/Users/caseybrownlab/Desktop/MIDUS_IDS_C3_R1.xlsx"
+df = pd.read_excel(excel_path, skiprows=1)
+MIDUS_3_IDs = df["M2ID"].dropna().astype(str).tolist()
 
 # -------------------------------
 # STEP 2: Define base directory where participant folders live
 # -------------------------------
-base_dir = "/Desktop/ExtremeSSD/MIDUS_Neuroimaging/M3_Neuroimaging"   # <-- DESKTOP
+# Use full path to your neuroimaging data
+base_dir = "/Users/caseybrownlab/Desktop/ExtremeSSD/MIDUS_Neuroimaging/M3_Neuroimaging"
 
 # -------------------------------
 # STEP 3: Loop through each participant
 # -------------------------------
 for participant_ID in MIDUS_3_IDs:   
-    # Folder name is "sub-{ID}"
-    participant_dir = os.path.join(base_dir, f"sub-{participant_ID}")   # <-- DESKTOP
+    participant_dir = os.path.join(base_dir, f"sub-{participant_ID}")
     
     if not os.path.isdir(participant_dir):
         print(f"❌ Participant folder not found: sub-{participant_ID}")
